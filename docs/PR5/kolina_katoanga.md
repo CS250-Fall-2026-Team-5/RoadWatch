@@ -46,25 +46,6 @@ The team feature is user account creation, login, and logout. I will be working 
 
 ---
 
-## Risk K-R3: The account database and login interface may use different assumptions
-
-- **CTC statement:** Given that the account database and login interface may be developed by different teammates, there is concern that they will use different field names, return values, or error behavior, causing integration rework.
-- **Category:** Project / People
-- **Probability:** 0.5
-- **Impact:** 2 — Critical
-- **Cost:** 2 days
-- **Exposure:** 1.0
-- **Owner:** Kolina Katoanga
-- **Status:** Open
-
-### RMMM
-
-- **Response:** Mitigate
-- **Mitigation:** Agree on the account data fields, repository functions, return values, and error messages before connecting the interface to the database. Write the agreed interface in the team documentation and review it with the teammate responsible for account storage.
-- **Monitoring:** Check whether the login screen and account repository use the same field names and whether both sides handle successful and unsuccessful login attempts in the same way.
-- **Management:** If the two parts do not connect correctly, pause integration, agree on one interface, assign one person to update the affected code, and test registration and login together.
-
----
 
 ## Technical Learning
 
