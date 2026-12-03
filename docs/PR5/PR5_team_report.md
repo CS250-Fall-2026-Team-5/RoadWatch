@@ -52,7 +52,7 @@ Any change to the feature after this scope has to be asked for in writing as a G
 
 | Part | Owner | Done by |
 |---|---|---|
-| Account database | Jordan Baugh | |
-| Account registration | Leo Freije | |
-| Login | Kolina Katoanga | |
-| Logout | Yomna Fassatoui | |
+| Account database | Jordan Baugh | Dec. 7, 2026 |
+| Account registration | Leo Freije | Dec. 9, 2026 |
+| Login | Kolina Katoanga | Dec. 9, 2026 |
+| Logout | Yomna Fassatoui | Dec. 9, 2026 |
