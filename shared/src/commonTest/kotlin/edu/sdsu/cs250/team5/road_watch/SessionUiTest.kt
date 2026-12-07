@@ -27,4 +27,25 @@ class SessionUiTest {
     fun loggedOutUserCannotSubmitReport() {
         assertFalse(SessionUi.canSubmitReport(isLoggedIn = false))
     }
+    // AC-3: Logging in with a saved username and the right password logs the user in.
+    @Test
+    fun savedUsernameAndCorrectPasswordAreAccepted() {
+        val repository = InMemoryAccountRepository()
+        repository.addAccount("testuser", "Password1!")
+
+        assertTrue(
+            repository.verifyAccount("testuser", "Password1!")
+        )
+    }
+
+    // AC-4: Logging in with a wrong password shows an error and the user stays logged out.
+    @Test
+    fun wrongPasswordIsRejected() {
+        val repository = InMemoryAccountRepository()
+        repository.addAccount("testuser", "Password1!")
+
+        assertFalse(
+            repository.verifyAccount("testuser", "WrongPassword1!")
+        )
+    }
 }
