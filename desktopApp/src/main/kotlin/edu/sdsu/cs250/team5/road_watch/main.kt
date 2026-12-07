@@ -9,12 +9,14 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import edu.sdsu.cs250.team5.road_watch.storage.SqliteHazardRepository
+import edu.sdsu.cs250.team5.road_watch.storage.SqliteAccountRepository
 import edu.sdsu.cs250.team5.road_watch.storage.initializeDatabase
 
 fun main() {
     // Desktop uses the real SQLite store (JVM-only) — set it before the UI starts.
     initializeDatabase()
     HazardRepositoryProvider.current = SqliteHazardRepository()
+    AccountRepositoryProvider.current = SqliteAccountRepository()
 
     application {
         Window(

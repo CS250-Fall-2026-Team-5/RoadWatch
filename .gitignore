@@ -18,3 +18,4 @@ captures
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
 desktopApp/kcef-bundle/
+desktopApp/roadwatch.db

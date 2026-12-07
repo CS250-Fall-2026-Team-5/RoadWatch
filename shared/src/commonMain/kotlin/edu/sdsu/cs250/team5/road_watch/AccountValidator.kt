@@ -32,7 +32,7 @@ object AccountValidator {
             return "Password must contain 1+ digits"
         }
     
-        return "Account Creation Successful"
+        return null
     }
 
     fun hasSpecialChar(password: String): Boolean {

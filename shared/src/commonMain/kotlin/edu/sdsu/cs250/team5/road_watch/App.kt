@@ -85,6 +85,10 @@ fun App() {
 
         }
 
+        val accountRepo = remember {
+            AccountRepositoryProvider.current
+        }
+
         //  (REQ-1): visible count of stored reports, so we can prove it saved
         var reportCount by remember {
             mutableStateOf(repo.getAllReports().size)   // start the counter from what's already saved
@@ -203,7 +207,6 @@ fun App() {
                         )
                         Button(
                             onClick = {
-                                
                                 isLoggedIn = true
                                 showLogin = false
                                 
@@ -274,7 +277,7 @@ fun App() {
                                        AccountValidator.validate(usernameRegText, passwordRegText)
                                        isRegistering = false;
                                     } catch (e: IllegalArgumentException) {
-                                        
+
                                     }
                                 },
                                 modifier = Modifier
