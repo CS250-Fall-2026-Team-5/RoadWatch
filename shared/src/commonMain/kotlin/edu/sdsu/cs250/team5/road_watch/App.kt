@@ -208,6 +208,13 @@ fun App() {
                                 .fillMaxWidth()
                                 .padding(top = 12.dp)
                         )
+                        if (loginError.isNotEmpty()) {
+                                Text(
+                                    text = loginError,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
                         Button(
                             onClick = {
                                 val loginSuccessful = accountRepo.verifyAccount(
@@ -224,8 +231,6 @@ fun App() {
                                 } else {
                                     loginError = "Incorrect username or password"
                                 }
-                            }
-                                
                             },
                             modifier = Modifier.padding(top = 30.dp)
                         ) {
@@ -287,13 +292,7 @@ fun App() {
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             )
-                            if (loginError.isNotEmpty()) {
-                                Text(
-                                    text = loginError,
-                                    color = MaterialTheme.colorScheme.error,
-                                    modifier = Modifier.padding(top = 8.dp)
-                                )
-                            }
+                        
                             Button(
                                 onClick = {
                                     try {
