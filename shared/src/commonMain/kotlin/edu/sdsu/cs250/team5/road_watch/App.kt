@@ -133,13 +133,27 @@ fun App() {
                 ){
                     Text("Search")
                 }
-                //Implementing login screen
+                //Login button, or Logout when the user is logged in
                 Button(
                     onClick = {
-                        showLogin = !showLogin
+                        if (isLoggedIn) {
+                            // Logout: put everything back like when the app first opens
+                            isLoggedIn = false
+                            showLogin = false
+                            isRegistering = false
+                            showReportBox = false
+                            usernameText = ""
+                            passwordText = ""
+                            usernameRegText = ""
+                            passwordRegText = ""
+                            hazardDescription = ""
+                            pinOffset = Offset.Zero
+                        } else {
+                            showLogin = !showLogin
+                        }
                     }
                 ){
-                    Text("Login")
+                    Text(SessionUi.topButtonLabel(isLoggedIn))
                 }
             }
 
@@ -310,6 +324,7 @@ fun App() {
                         // (REQ-1): the Submit Report button now STORES via the backend
                         Button(
                             onClick = {
+                                if (SessionUi.canSubmitReport(isLoggedIn)) {
                                 try {
                                     // call the backend: validates then stores the hazard
                                     repo.addReport(
@@ -324,6 +339,7 @@ fun App() {
                                     pinOffset = Offset.Zero // put the pin back in its box for the next report
                                 } catch (e: IllegalArgumentException) {
                                     // validation failed (blank description / bad coords) — keep box open
+                                }
                                 }
                             },
                             modifier = Modifier
