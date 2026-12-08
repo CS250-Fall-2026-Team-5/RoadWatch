@@ -33,6 +33,12 @@ Team 6: Kolina Katoanga, Yomna Fassatoui, Jordan Baugh, Leo Freije
 - Email verification or bot protection
 
 ## 2. Top Risks
+| Risk | CTC | Exposure | Explanation |
+|---|---|---|---|
+| JB-R1 | Given that there is no email verification or bot protection, then there is concern that the SQLite database will be flooded with accounts from bots with no way to tell the difference between real account and bot accounts. | 2.4 | If the risk were to become an issue, it would be difficult to tell the difference between real and bot account without being able to verify accounts in any way. Deleting accounts too harshly could lead to genuine accounts being delelted, while deleting accounts sparingly could lead to many bot accounts remaining active. Too many bot accounts would degrade the accuracy and usefulness of the app entirely.
+| JB-R2 | Given that anyone can submit as many reports as they want, then there is concern that users could spam endless false reports that would confuse other users and overload the database. | 1.6 | If users were to spam an overwhelming number of reports, there would be an immense amount of false information about hazards on the road degrading the accuracy of the app, and also likely causing valid reports to either look suspicious if they've been reported a significant amount of times, or be overlooked due to all the other reports. |
+| YF-R3 | Given that login, registration and logout all need the account database and we only have Dec 3 to Dec 10 to build, then there is concern that if the database is late the rest of the feature can't be tested in time. | 1.2 | Since all the rest of the features depend on the database, other features won't be testable and could break during the presentation of our feature, causing our grade to be reduced. |
+
 
 ## 3. Change Control
 
@@ -46,7 +52,7 @@ Any change to the feature after this scope has to be asked for in writing as a G
 
 | Part | Owner | Done by |
 |---|---|---|
-| Account database | Jordan Baugh | |
-| Account registration | Leo Freije | |
-| Login | Kolina Katoanga | |
-| Logout | Yomna Fassatoui | |
+| Account database | Jordan Baugh | Dec. 7, 2026 |
+| Account registration | Leo Freije | Dec. 9, 2026 |
+| Login | Kolina Katoanga | Dec. 9, 2026 |
+| Logout | Yomna Fassatoui | Dec. 9, 2026 |

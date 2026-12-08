@@ -35,6 +35,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.material3.IconButton
 
 internal var mapSearchRequest by mutableStateOf("")
 @Composable
@@ -56,10 +58,19 @@ fun App() {
         var passwordText by remember {
             mutableStateOf("")
         }
+        var loginError by remember {
+            mutableStateOf("")
+        }
         var usernameRegText by remember {
             mutableStateOf("")
         }
         var passwordRegText by remember {
+            mutableStateOf("")
+        }
+        var registrationError by remember {
+            mutableStateOf("")
+        }
+        var confirmPasswordRegText by remember {
             mutableStateOf("")
         }
         var isLoggedIn by remember {
@@ -83,6 +94,10 @@ fun App() {
         val repo = remember {
             HazardRepositoryProvider.current // use whatever the platform set
 
+        }
+
+        val accountRepo = remember {
+            AccountRepositoryProvider.current
         }
 
         //  (REQ-1): visible count of stored reports, so we can prove it saved
@@ -133,13 +148,27 @@ fun App() {
                 ){
                     Text("Search")
                 }
-                //Implementing login screen
+                //Login button, or Logout when the user is logged in
                 Button(
                     onClick = {
-                        showLogin = !showLogin
+                        if (isLoggedIn) {
+                            // Logout: put everything back like when the app first opens
+                            isLoggedIn = false
+                            showLogin = false
+                            isRegistering = false
+                            showReportBox = false
+                            usernameText = ""
+                            passwordText = ""
+                            usernameRegText = ""
+                            passwordRegText = ""
+                            hazardDescription = ""
+                            pinOffset = Offset.Zero
+                        } else {
+                            showLogin = !showLogin
+                        }
                     }
                 ){
-                    Text("Login")
+                    Text(SessionUi.topButtonLabel(isLoggedIn))
                 }
             }
 
@@ -183,16 +212,34 @@ fun App() {
                             placeholder = {
                                 Text("Password")
                             },
+                            visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 12.dp)
                         )
+                        if (loginError.isNotEmpty()) {
+                                Text(
+                                    text = loginError,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
                         Button(
                             onClick = {
-                                
-                                isLoggedIn = true
-                                showLogin = false
-                                
+                                val loginSuccessful = accountRepo.verifyAccount(
+                                    username = usernameText,
+                                    password = passwordText
+                                )
+
+                                if (loginSuccessful) {
+                                    isLoggedIn = true
+                                    showLogin = false
+                                    loginError = ""
+                                    usernameText = ""
+                                    passwordText = ""
+                                } else {
+                                    loginError = "Incorrect username or password"
+                                }
                             },
                             modifier = Modifier.padding(top = 30.dp)
                         ) {
@@ -212,19 +259,29 @@ fun App() {
             }
             //Enables hazard description box if user is logged in
             if(isRegistering){
-               
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .padding(end = 10.dp, bottom = 20.dp)
-                            .size(width = 300.dp, height = 300.dp)
+                            .size(width = 300.dp, height = 450.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceVariant
                             )
-                            .padding(20.dp)
                     ){
+                        IconButton(
+                            onClick = {
+                                isRegistering = false
+                                registrationError = ""
+                                usernameRegText = ""
+                                passwordRegText = ""
+                                confirmPasswordRegText = ""
+                            },
+                            modifier = Modifier.align(Alignment.TopEnd)
+                        ) {
+                            Text("✕")
+                        }
                         Column(
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize().padding(20.dp).padding(top = 30.dp)
                         ){
                             Text(
                                 text = "Register an Account",
@@ -250,17 +307,56 @@ fun App() {
                                 placeholder = {
                                     Text("Password")
                                 },
+                                visualTransformation = PasswordVisualTransformation(),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             )
+                            TextField(
+                                value = confirmPasswordRegText,
+                                onValueChange = {
+                                    confirmPasswordRegText = it
+                                },
+                                placeholder = {
+                                    Text("Confirm Password")
+                                },
+                                visualTransformation = PasswordVisualTransformation(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 12.dp)
+                            )
+
+                            if (registrationError.isNotBlank()) {
+                                Text(
+                                    text = registrationError,
+                                    modifier = Modifier.padding(top = 12.dp)
+                                )
+                            }
+                        
                             Button(
                                 onClick = {
                                     try {
-                                       AccountValidator.validate(usernameRegText, passwordRegText)
-                                       isRegistering = false;
-                                    } catch (e: IllegalArgumentException) {
-                                        
+                                       val error = AccountValidator.validate(usernameRegText, passwordRegText)
+                                       
+                                       if (error != null) {
+                                            registrationError = error
+                                        }
+                                        if (passwordRegText != confirmPasswordRegText) {
+                                            registrationError = "Passwords do not match"
+                                        } else {
+                                            //save account
+                                            accountRepo.addAccount(usernameRegText, passwordRegText)
+
+                                            //reset variables
+                                            registrationError = ""
+                                            usernameRegText = ""
+                                            passwordRegText = ""
+                                            confirmPasswordRegText = ""
+                                            isRegistering = false
+                                        }
+                                    }
+                                    catch (e: IllegalArgumentException) {
+                                        registrationError = e.message ?: "Invalid registration"
                                     }
                                 },
                                 modifier = Modifier
@@ -310,6 +406,7 @@ fun App() {
                         // (REQ-1): the Submit Report button now STORES via the backend
                         Button(
                             onClick = {
+                                if (SessionUi.canSubmitReport(isLoggedIn)) {
                                 try {
                                     // call the backend: validates then stores the hazard
                                     repo.addReport(
@@ -324,6 +421,7 @@ fun App() {
                                     pinOffset = Offset.Zero // put the pin back in its box for the next report
                                 } catch (e: IllegalArgumentException) {
                                     // validation failed (blank description / bad coords) — keep box open
+                                }
                                 }
                             },
                             modifier = Modifier
