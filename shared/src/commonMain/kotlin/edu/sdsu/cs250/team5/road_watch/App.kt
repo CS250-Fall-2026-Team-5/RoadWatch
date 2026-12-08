@@ -35,6 +35,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.material3.IconButton
 
 internal var mapSearchRequest by mutableStateOf("")
 @Composable
@@ -63,6 +65,12 @@ fun App() {
             mutableStateOf("")
         }
         var passwordRegText by remember {
+            mutableStateOf("")
+        }
+        var registrationError by remember {
+            mutableStateOf("")
+        }
+        var confirmPasswordRegText by remember {
             mutableStateOf("")
         }
         var isLoggedIn by remember {
@@ -204,6 +212,7 @@ fun App() {
                             placeholder = {
                                 Text("Password")
                             },
+                            visualTransformation = PasswordVisualTransformation(),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 12.dp)
@@ -250,19 +259,29 @@ fun App() {
             }
             //Enables hazard description box if user is logged in
             if(isRegistering){
-               
                     Box(
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .padding(end = 10.dp, bottom = 20.dp)
-                            .size(width = 300.dp, height = 300.dp)
+                            .size(width = 300.dp, height = 450.dp)
                             .background(
                                 MaterialTheme.colorScheme.surfaceVariant
                             )
-                            .padding(20.dp)
                     ){
+                        IconButton(
+                            onClick = {
+                                isRegistering = false
+                                registrationError = ""
+                                usernameRegText = ""
+                                passwordRegText = ""
+                                confirmPasswordRegText = ""
+                            },
+                            modifier = Modifier.align(Alignment.TopEnd)
+                        ) {
+                            Text("✕")
+                        }
                         Column(
-                            modifier = Modifier.fillMaxSize()
+                            modifier = Modifier.fillMaxSize().padding(20.dp).padding(top = 30.dp)
                         ){
                             Text(
                                 text = "Register an Account",
@@ -288,18 +307,56 @@ fun App() {
                                 placeholder = {
                                     Text("Password")
                                 },
+                                visualTransformation = PasswordVisualTransformation(),
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             )
+                            TextField(
+                                value = confirmPasswordRegText,
+                                onValueChange = {
+                                    confirmPasswordRegText = it
+                                },
+                                placeholder = {
+                                    Text("Confirm Password")
+                                },
+                                visualTransformation = PasswordVisualTransformation(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 12.dp)
+                            )
+
+                            if (registrationError.isNotBlank()) {
+                                Text(
+                                    text = registrationError,
+                                    modifier = Modifier.padding(top = 12.dp)
+                                )
+                            }
                         
                             Button(
                                 onClick = {
                                     try {
-                                       AccountValidator.validate(usernameRegText, passwordRegText)
-                                       isRegistering = false;
-                                    } catch (e: IllegalArgumentException) {
+                                       val error = AccountValidator.validate(usernameRegText, passwordRegText)
+                                       
+                                       if (error != null) {
+                                            registrationError = error
+                                        }
+                                        if (passwordRegText != confirmPasswordRegText) {
+                                            registrationError = "Passwords do not match"
+                                        } else {
+                                            //save account
+                                            accountRepo.addAccount(usernameRegText, passwordRegText)
 
+                                            //reset variables
+                                            registrationError = ""
+                                            usernameRegText = ""
+                                            passwordRegText = ""
+                                            confirmPasswordRegText = ""
+                                            isRegistering = false
+                                        }
+                                    }
+                                    catch (e: IllegalArgumentException) {
+                                        registrationError = e.message ?: "Invalid registration"
                                     }
                                 },
                                 modifier = Modifier
