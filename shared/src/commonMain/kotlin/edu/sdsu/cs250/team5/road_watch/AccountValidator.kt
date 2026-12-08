@@ -9,12 +9,12 @@ object AccountValidator {
 
         if (username.length < 3)
         {
-            return "Username must contain 3+ characters"
+            return "Username must contain 3 or more characters"
         }
 
         if (password.length !in 8..20)
         {
-            return "Password length must be within 8 to 20 characters"
+            return "Password length must be between 8 to 20 characters"
         }
 
         if (hasSpecialChar(password) == false)
@@ -29,7 +29,7 @@ object AccountValidator {
 
         if (hasDigit(password) == false)
         {
-            return "Password must contain 1+ digits"
+            return "Password must contain at least one digit"
         }
     
         return null
