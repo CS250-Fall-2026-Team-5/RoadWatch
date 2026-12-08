@@ -23,9 +23,9 @@ The login code uses `accountRepo.verifyAccount(...)` to check the entered userna
 
 The test creates a saved account and verifies that the correct username and password are accepted.
 
-![Login test before implementation](kolina_katoanga_test_before.png)
+![Login test before implementation](screenshots/kolina_katoanga_test_before.png)
 
-![Login test after implementation](kolina_katoanga_test_after.png)
+![Login test after implementation](screenshots/kolina_katoanga_test_after.png)
 
 
 ### Acceptance Criterion 4
@@ -36,14 +36,14 @@ The test creates a saved account and verifies that the correct username and pass
 
 The test uses a saved account with an incorrect password and verifies that the login attempt is rejected.
 
-![Incorrect-password test before implementation](kolina_katoanga_test_before.png)
+![Login test before implementation](screenshots/kolina_katoanga_test_before.png)
 
-![Incorrect-password test after implementation](kolina_katoanga_test_after.png)
+![Login test after implementation](screenshots/kolina_katoanga_test_after.png)
 
 
 ## 4. Full Suite
 
-![Full test suite](kolina_katoanga_full_suite.png)
+![Full test suite](screenshots/kolina_katoanga_full_suite.png)
 
 I ran the full test suite on the merged `main` branch. The build completed successfully, and no tests were still failing.
 
