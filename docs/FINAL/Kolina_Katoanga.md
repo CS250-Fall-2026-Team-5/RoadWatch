@@ -23,11 +23,10 @@ The login code uses `accountRepo.verifyAccount(...)` to check the entered userna
 
 The test creates a saved account and verifies that the correct username and password are accepted.
 
-![Login test before implementation](<img width="685" height="548" alt="kolina_katoanga_test_before" src="https://github.com/user-attachments/assets/b0208f3c-88f4-4c5c-90d3-1977f51035ee" />
-)
+![Login test before implementation](kolina_katoanga_test_before.png)
 
-![Login test after implementation](<img width="682" height="600" alt="kolina_katoanga_test_after" src="https://github.com/user-attachments/assets/e9a33964-cd60-4de1-9d32-42dd371f970b" />
-)
+![Login test after implementation](kolina_katoanga_test_after.png)
+
 
 ### Acceptance Criterion 4
 
@@ -37,16 +36,14 @@ The test creates a saved account and verifies that the correct username and pass
 
 The test uses a saved account with an incorrect password and verifies that the login attempt is rejected.
 
-![Incorrect-password test before implementation](<img width="685" height="548" alt="kolina_katoanga_test_before" src="https://github.com/user-attachments/assets/6a273b62-d870-4a43-a1e7-36c26117e243" />
-)
+![Incorrect-password test before implementation](kolina_katoanga_test_before.png)
 
-![Incorrect-password test after implementation](<img width="682" height="600" alt="kolina_katoanga_test_after" src="https://github.com/user-attachments/assets/065ebb7a-53f7-44bb-a72e-52dda43c37b7" />
-)
+![Incorrect-password test after implementation](kolina_katoanga_test_after.png)
+
 
 ## 4. Full Suite
 
-![Full test suite](<img width="735" height="332" alt="kolina_katoanga_full_suite" src="https://github.com/user-attachments/assets/a06fc184-e291-4551-996a-ca80d9888b52" />
-)
+![Full test suite](kolina_katoanga_full_suite.png)
 
 I ran the full test suite on the merged `main` branch. The build completed successfully, and no tests were still failing.
 
