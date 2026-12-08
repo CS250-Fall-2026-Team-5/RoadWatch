@@ -116,6 +116,7 @@ kotlin {
             implementation("androidx.lifecycle:lifecycle-viewmodel:2.11.0")
             implementation("dev.jordond.compass:geocoder:4.0.0")
             implementation("dev.jordond.compass:geocoder-web-googlemaps:4.0.0")
+            implementation("at.favre.lib:bcrypt:0.10.2")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

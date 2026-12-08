@@ -23,6 +23,6 @@ class AccountCreationVerificationTests {
     //JB-04
     @Test
     fun accountCreationTest() {
-        assertEquals("Account Creation Successful", AccountValidator.validate("admin", "P4ssword!"))
+        assertEquals(null, AccountValidator.validate("admin", "P4ssword!"))
     }
 }

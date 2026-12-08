@@ -56,6 +56,9 @@ fun App() {
         var passwordText by remember {
             mutableStateOf("")
         }
+        var loginError by remember {
+            mutableStateOf("")
+        }
         var usernameRegText by remember {
             mutableStateOf("")
         }
@@ -83,6 +86,10 @@ fun App() {
         val repo = remember {
             HazardRepositoryProvider.current // use whatever the platform set
 
+        }
+
+        val accountRepo = remember {
+            AccountRepositoryProvider.current
         }
 
         //  (REQ-1): visible count of stored reports, so we can prove it saved
@@ -133,13 +140,27 @@ fun App() {
                 ){
                     Text("Search")
                 }
-                //Implementing login screen
+                //Login button, or Logout when the user is logged in
                 Button(
                     onClick = {
-                        showLogin = !showLogin
+                        if (isLoggedIn) {
+                            // Logout: put everything back like when the app first opens
+                            isLoggedIn = false
+                            showLogin = false
+                            isRegistering = false
+                            showReportBox = false
+                            usernameText = ""
+                            passwordText = ""
+                            usernameRegText = ""
+                            passwordRegText = ""
+                            hazardDescription = ""
+                            pinOffset = Offset.Zero
+                        } else {
+                            showLogin = !showLogin
+                        }
                     }
                 ){
-                    Text("Login")
+                    Text(SessionUi.topButtonLabel(isLoggedIn))
                 }
             }
 
@@ -187,12 +208,29 @@ fun App() {
                                 .fillMaxWidth()
                                 .padding(top = 12.dp)
                         )
+                        if (loginError.isNotEmpty()) {
+                                Text(
+                                    text = loginError,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
                         Button(
                             onClick = {
-                                
-                                isLoggedIn = true
-                                showLogin = false
-                                
+                                val loginSuccessful = accountRepo.verifyAccount(
+                                    username = usernameText,
+                                    password = passwordText
+                                )
+
+                                if (loginSuccessful) {
+                                    isLoggedIn = true
+                                    showLogin = false
+                                    loginError = ""
+                                    usernameText = ""
+                                    passwordText = ""
+                                } else {
+                                    loginError = "Incorrect username or password"
+                                }
                             },
                             modifier = Modifier.padding(top = 30.dp)
                         ) {
@@ -254,13 +292,14 @@ fun App() {
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             )
+                        
                             Button(
                                 onClick = {
                                     try {
                                        AccountValidator.validate(usernameRegText, passwordRegText)
                                        isRegistering = false;
                                     } catch (e: IllegalArgumentException) {
-                                        
+
                                     }
                                 },
                                 modifier = Modifier
@@ -310,6 +349,7 @@ fun App() {
                         // (REQ-1): the Submit Report button now STORES via the backend
                         Button(
                             onClick = {
+                                if (SessionUi.canSubmitReport(isLoggedIn)) {
                                 try {
                                     // call the backend: validates then stores the hazard
                                     repo.addReport(
@@ -324,6 +364,7 @@ fun App() {
                                     pinOffset = Offset.Zero // put the pin back in its box for the next report
                                 } catch (e: IllegalArgumentException) {
                                     // validation failed (blank description / bad coords) — keep box open
+                                }
                                 }
                             },
                             modifier = Modifier
