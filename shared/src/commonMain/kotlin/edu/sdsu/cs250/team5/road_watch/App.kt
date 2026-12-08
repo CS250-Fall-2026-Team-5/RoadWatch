@@ -56,6 +56,9 @@ fun App() {
         var passwordText by remember {
             mutableStateOf("")
         }
+        var loginError by remember {
+            mutableStateOf("")
+        }
         var usernameRegText by remember {
             mutableStateOf("")
         }
@@ -205,11 +208,29 @@ fun App() {
                                 .fillMaxWidth()
                                 .padding(top = 12.dp)
                         )
+                        if (loginError.isNotEmpty()) {
+                                Text(
+                                    text = loginError,
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
                         Button(
                             onClick = {
-                                isLoggedIn = true
-                                showLogin = false
-                                
+                                val loginSuccessful = accountRepo.verifyAccount(
+                                    username = usernameText,
+                                    password = passwordText
+                                )
+
+                                if (loginSuccessful) {
+                                    isLoggedIn = true
+                                    showLogin = false
+                                    loginError = ""
+                                    usernameText = ""
+                                    passwordText = ""
+                                } else {
+                                    loginError = "Incorrect username or password"
+                                }
                             },
                             modifier = Modifier.padding(top = 30.dp)
                         ) {
@@ -271,6 +292,7 @@ fun App() {
                                     .fillMaxWidth()
                                     .padding(top = 12.dp)
                             )
+                        
                             Button(
                                 onClick = {
                                     try {
