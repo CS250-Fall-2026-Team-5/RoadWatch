@@ -18,15 +18,21 @@ Kolina Katoanga
 
 Yomna Fassatoui
 
-In order for the app to work, you must include google maps API keys in you github secrets as well as in your local.properties file.  
+In order for the app to work, you must include Google Maps API keys in your GitHub secrets as well as in your local.properties file that you create.  
 Add them to the local.properties in this format: 
 
 MAPS_API_KEY = (Your Android Maps API Key)  
 IOS_MAPS_API_KEY = (Your IOS Maps API Key)  
 DESKTOP_API_KEY = (Your Desktop API Key)  
-You can create those API Keys on Google Cloud Console.
 
-For the android app to work you must have the Android plugin installed as well as the Android API 37.0 SDK in your platform settings.
+You can create these API keys in Google Cloud Console. Steps:
+1. Create an account with a personal email.
+2. Navigate to APIs & Services on the left-side menu.
+3. Search for the Maps Platform API Key in the Library. Make sure to include Maps JavaScript API and Maps SDK for iOS.
+4. Go to Credentials in the sidebar and copy your API key.
+5. Add the API key to all three of the lines in local.properties.
+
+For the android app to work you must have the Android plugin installed, as well as the Android API 37.0 SDK in your platform settings.
 
 This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
 
