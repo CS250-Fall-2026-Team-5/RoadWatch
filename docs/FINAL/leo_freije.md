@@ -15,11 +15,11 @@ I built a registration form that lets users create an account. It includes usern
 **Test file: [link](https://github.com/CS250-Fall-2026-Team-5/RoadWatch/blob/leo-f/shared/src/commonTest/kotlin/edu/sdsu/cs250/team5/road_watch/AccountRegistrationTest.kt)**
 
 - **Test 1: acceptsValidCredentialsAndSavesAccount()**
-  
+"Registering with a valid username and password saves the account in the database. (Username: 3+ characters. Password: 8 to 20 characters with at least one uppercase letter, one digit and one special character.)"
 Checks that a valid username and password are accepted and saved, meaning that the username is at least 3 characters and the password is between 8 to 20 characters, containing at least one digit, special character, and capital letter.
 
 - **Test 2: rejectsPasswordWithoutUppercaseLetter()**
-  
+"Registering with a password that breaks a rule shows the right error message and no account is saved."
 Checks that a password missing a capital letter is rejected and not saved within the database, with the correct error message “Password must contain an uppercase letter” displayed.
 
 Before:
