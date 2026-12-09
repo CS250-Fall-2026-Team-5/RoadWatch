@@ -478,7 +478,7 @@ fun App() {
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 60.dp)
             )
-            if (!showReportBox) {
+            if (!showReportBox && isLoggedIn) {
     val allReports = repo.getAllReports()
     val reportsPerPage = 1
     val pageStart = reportPage * reportsPerPage
