@@ -178,7 +178,7 @@ fun App() {
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(top = 80.dp, end = 18.dp)
-                        .size(width = 250.dp, height = 330.dp)
+                        .size(width = 250.dp, height = 390.dp)
                         .background(
                             MaterialTheme.colorScheme.surfaceVariant
                         )
@@ -478,7 +478,7 @@ fun App() {
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 60.dp)
             )
-            if (!showReportBox) {
+            if (!showReportBox && isLoggedIn) {
     val allReports = repo.getAllReports()
     val reportsPerPage = 1
     val pageStart = reportPage * reportsPerPage
