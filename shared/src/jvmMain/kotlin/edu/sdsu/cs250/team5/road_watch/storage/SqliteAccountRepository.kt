@@ -131,7 +131,7 @@ class SqliteAccountRepository(
         }
     }
 
-    protected override fun getAccount(username: String): Account? {
+    internal override fun getAccount(username: String): Account? {
 
         return DriverManager.getConnection(databaseUrl).use { connection ->
 

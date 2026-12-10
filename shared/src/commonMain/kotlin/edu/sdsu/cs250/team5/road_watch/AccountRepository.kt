@@ -20,7 +20,7 @@ abstract class AccountRepository {
         return result
     }
 
-    protected abstract fun getAccount(username: String): Account?
+    internal abstract fun getAccount(username: String): Account?
 
     fun hashPassword(password: String): String { return BCrypt.withDefaults().hashToString(12, password.toCharArray()) }
 
@@ -65,7 +65,7 @@ class InMemoryAccountRepository : AccountRepository() {
 
     
 
-    protected override fun getAccount(username: String): Account? {
+    internal override fun getAccount(username: String): Account? {
         return accounts.firstOrNull { it.username == username }
     }
 }

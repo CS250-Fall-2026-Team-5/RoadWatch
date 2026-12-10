@@ -77,7 +77,9 @@ There are two more tests under:
 - shared/src/jvmTest/kotlin/edu/sdsu/cs250/team5/road_watch/SharedLogicDesktopTest.kt
 
 Example test format:
-`./gradlew :shared:jvmTest --test "edu.sdsu.cs250.team5.road_watch.[testname]"`
+`./gradlew :shared:jvmTest --tests "edu.sdsu.cs250.team5.road_watch.[testname]"`
+
+Note: don't include .kt at the end of the testname.
 
 ---
 
