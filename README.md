@@ -81,6 +81,16 @@ Example test format:
 
 Note: don't include .kt at the end of the testname.
 
+## How to use our new feature (Group 6)
+- Run the RoadWatch App on desktop.
+- After the application loads, click on the "Login" button in the top right corner of the application. This will open a login prompt in the top right of the application.
+- After the Login prompt appears, click the "Register" button at the bottom of the prompt screen. This will open the registration prompt in the bottom right of the application.
+- Enter a username (anything containing 3 or more characters) in the Username field, and a password (8 to 20 characters in length, at least one capital letter, one special character, and one number) into the Password and Confirm Password fields.
+- Click the "Submit" button at the bottom of the registration prompt.
+- After the registration prompt disappears, click the "Login" button once again.
+- Use the same login information used to register, and click "Log In"
+You are now logged in and can access previous features such as moving the pin and submitting a hazard report.
+
 ---
 
 Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
