@@ -19,3 +19,4 @@ captures
 node_modules/
 desktopApp/kcef-bundle/
 desktopApp/roadwatch.db
+*.db
